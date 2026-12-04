@@ -25,3 +25,9 @@ test('T8 booking unchanged after all checks', () => {
   for (const [, start, duration, blocked] of cases) check(start, duration, blocked);
   assert.deepEqual(bookings, before);
 });
+
+test('T9 duration feedback identifies the request, maximum and valid range', () => {
+  const decision = check(660, 121, false);
+  assert.equal(decision.message,
+    '121 minutes exceeds the 120-minute limit. Choose a duration from 1 to 120 whole minutes.');
+});
