@@ -11,8 +11,10 @@ const RoomRules = (() => {
   function validate(start, duration) {
     if (!Number.isInteger(start) || start < 0 || start >= 1440)
       return {reasonCode: "INVALID_START", message: "Enter a whole start minute from 0 to 1439."};
-    if (!Number.isInteger(duration) || duration < 1 || duration > 120)
+    if (!Number.isInteger(duration) || duration < 1)
       return {reasonCode: "DURATION", message: "Enter a duration of 1 to 120 whole minutes."};
+    if (duration > 120)
+      return {reasonCode: "DURATION", message: duration + " minutes exceeds the 120-minute limit. Choose a duration from 1 to 120 whole minutes."};
     if (start <= now)
       return {reasonCode: "PAST_TIME", message: "Start time must be after 09:00."};
     if (start + duration > 1440)
